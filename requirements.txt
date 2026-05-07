@@ -1,0 +1,8 @@
+# Runtime dependencies shipped with the agent to Agent Runtime.
+# Keep this file in sync with [project.dependencies] in pyproject.toml.
+google-adk>=1.32.0
+google-cloud-aiplatform[agent_engines,adk]>=1.141.0
+google-cloud-bigquery>=3.25.0
+google-auth>=2.35.0
+pydantic>=2.8
+python-dotenv>=1.0.1
