@@ -1,0 +1,55 @@
+{
+  "eval_set_id": "insights_starter_evalset",
+  "name": "Insights starter eval set",
+  "description": "Smoke-level prompts for the BigQuery + web-search coordinator. Forks should add domain-specific cases here and run with `adk eval insights_agent tests/eval/insights.evalset.json`.",
+  "eval_cases": [
+    {
+      "eval_id": "search_only_definition",
+      "conversation": [
+        {
+          "invocation_id": "1",
+          "user_content": {
+            "parts": [{"text": "Define 'cohort retention' in one sentence."}],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{"text": "Cohort retention measures the percentage of a defined group of users (a cohort) who continue to engage with a product over successive time periods after their first interaction."}],
+            "role": "model"
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "bq_only_count",
+      "conversation": [
+        {
+          "invocation_id": "1",
+          "user_content": {
+            "parts": [{"text": "How many distinct order_id values are in `bigquery-public-data.thelook_ecommerce.orders` for January 2024?"}],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{"text": "The agent should call the bigquery_analyst sub-agent, run a COUNT(DISTINCT order_id) query filtered to 2024-01, and return the integer result with the SQL it ran."}],
+            "role": "model"
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "blended_data_plus_context",
+      "conversation": [
+        {
+          "invocation_id": "1",
+          "user_content": {
+            "parts": [{"text": "Summarize sales trends in `bigquery-public-data.thelook_ecommerce.order_items` for the last 90 days, and add any relevant macroeconomic context from the web."}],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{"text": "Coordinator should delegate a windowed aggregation to bigquery_analyst, delegate a recent-news search to web_researcher, then synthesize a short answer with 'What the data says' and 'Wider context' sections plus a 'Sources' line."}],
+            "role": "model"
+          }
+        }
+      ]
+    }
+  ]
+}
